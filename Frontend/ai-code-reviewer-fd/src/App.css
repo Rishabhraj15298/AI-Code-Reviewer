@@ -1,0 +1,119 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Smooth fade animation for panels */
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+  transition: background-color 0.4s ease, box-shadow 0.3s ease;
+}
+
+main .left:hover,
+main .right:hover {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+
+/* LEFT SIDE */
+main .left {
+  background-color: #000000;
+  position: relative;
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+  transition: box-shadow 0.4s ease;
+}
+
+/* Subtle glow on hover */
+.left .code:hover {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+/* REVIEW BUTTON ANIMATION */
+main .left .review {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgb(219, 219, 255);
+  color: #000000;
+  padding: 0.5rem 2rem;
+  margin-right: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+main .left .review:hover {
+  transform: scale(1.07);
+  background-color: rgb(197, 197, 255);
+}
+
+/* RIGHT PANEL FADE IN ANIMATION */
+main .right {
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  overflow: auto;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.editor-wrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.placeholder {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #777;
+  font-family: "Fira Code", monospace;
+  pointer-events: none;
+  user-select: none;
+}
+
+.code {
+  height: 100%;
+  width: 100%;
+  overflow: auto; /* important for scrolling */
+}
